@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apply | Application Portal</title><link rel="stylesheet" href="/style.css"></head><body>
-<form class="card narrow" id="f"><h1>📝 Apply now</h1><p>Fill in your details below. All fields are required.</p>
+<form class="card narrow" id="f"><img class="logo" src="/logo.png" alt="Secutrack"><h1>Security Personnel Application</h1><p class="event"><b>Bayern Munich vs Ajax</b><br>Tuesday, 5 January 2027<br>Raila Odinga International Stadium, Nairobi</p><p>All fields are required.</p>
 <label>First Name<input name="first_name" maxlength="50" required autocomplete="given-name"></label>
 <label>Last Name<input name="last_name" maxlength="50" required autocomplete="family-name"></label>
 <label>National ID Number<input name="national_id" inputmode="numeric" pattern="[0-9]{6,9}" title="6 to 9 digits" required></label>
 <label>Phone Number<input name="phone_number" type="tel" placeholder="07XXXXXXXX or +254XXXXXXXXX" required></label>
-<label style="font-weight:400"><input type="checkbox" name="consent" required> I consent to the collection and processing of these details to handle my application, under the Kenya Data Protection Act, 2019.</label>
-<details><summary>Privacy notice</summary><p>Your details are used only to process your application and are visible only to authorised administrators. You may ask us to access, correct or delete them.</p></details>
+<label style="font-weight:400"><input type="checkbox" name="consent" required> I consent to the collection and processing of these details to handle my security personnel application for this match, under the Kenya Data Protection Act, 2019.</label>
+<details><summary>Privacy notice</summary><p>Secutrack uses your details only to process your application, and only authorised administrators can see them. You may ask us to access, correct or delete them.</p></details>
 <div class="row"><button>Submit application</button><button type="reset" class="alt">Reset</button></div><div class="msg" id="m" role="status"></div></form>
 <script>
 f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));d.consent=!!d.consent;m.className='msg';m.textContent='Submitting…';
