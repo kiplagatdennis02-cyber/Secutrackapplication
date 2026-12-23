@@ -35,7 +35,7 @@ export default async function (req, res) {
     await log(x.id, 'login', u + ' signed in');
     return res.json({ ok: true });
   }
-  const sid = req.cookies?.sid || '';
+  const sid = req.cookies?.sid || /(?:^|;\s*)sid=([0-9a-f]+)/.exec(req.headers.cookie || '')?.[1] || '';
   const [me] = await q('SELECT a.id,a.username,a.role,a.must_change_password,a.password_hash FROM sessions s JOIN administrators a ON a.id=s.administrator_id WHERE s.token_hash=$1 AND s.expires_at>now() AND a.is_active', [await sha(sid)]);
   if (!me) return fail('Please sign in.', 401);
   if (a === 'logout') { await db.query('DELETE FROM sessions WHERE token_hash=$1', [await sha(sid)]); res.cookie('sid', '', { ...cookie, maxAge: 0 }); return res.json({ ok: true }); }
