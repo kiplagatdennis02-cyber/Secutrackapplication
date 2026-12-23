@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apply | Application Portal</title><link rel="stylesheet" href="/style.css"></head><body>
+<form class="card narrow" id="f"><h1>📝 Apply now</h1><p>Fill in your details below. All fields are required.</p>
+<label>First Name<input name="first_name" maxlength="50" required autocomplete="given-name"></label>
+<label>Last Name<input name="last_name" maxlength="50" required autocomplete="family-name"></label>
+<label>National ID Number<input name="national_id" inputmode="numeric" pattern="[0-9]{6,9}" title="6 to 9 digits" required></label>
+<label>Phone Number<input name="phone_number" type="tel" placeholder="07XXXXXXXX or +254XXXXXXXXX" required></label>
+<label style="font-weight:400"><input type="checkbox" name="consent" required> I consent to the collection and processing of these details to handle my application, under the Kenya Data Protection Act, 2019.</label>
+<details><summary>Privacy notice</summary><p>Your details are used only to process your application and are visible only to authorised administrators. You may ask us to access, correct or delete them.</p></details>
+<div class="row"><button>Submit application</button><button type="reset" class="alt">Reset</button></div><div class="msg" id="m" role="status"></div></form>
+<script>
+f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));d.consent=!!d.consent;m.className='msg';m.textContent='Submitting…';
+try{const r=await fetch('/api/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}),j=await r.json();if(r.ok){f.reset();m.className='msg ok';m.textContent='✅ Application submitted successfully.'}else m.textContent=j.error||'Something went wrong.'}catch{m.textContent='Network error. Please try again.'}};
+f.onreset=()=>m.textContent='';
+</script></body></html>
